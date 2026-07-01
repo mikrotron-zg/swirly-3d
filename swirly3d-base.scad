@@ -29,14 +29,15 @@ ex = 0.001; // need this for preview of holes
 
 // Dimensions
 base_width = 0.6*inch;
-base_height = 3;
+base_height = 2.4;
 base_hole_dia = 0.1*inch + tolerance;
 base_slot_length = 0.2*inch + tolerance;
 base_slot_width = 0.1*inch + tolerance;
 base_slot_offset = 0.2*inch + tolerance;
 
 // Uncomment to draw the base:
-base();
+//base();
+//rounded_corner();
 
 module base() {
     difference() {
@@ -48,14 +49,27 @@ module base() {
     }
 }
 
-module slot() {
-    translate([0, base_slot_offset, -ex]) {
-        linear_extrude(base_height + 2*ex) {
-            hull() {
-                circle(d = base_hole_dia);
-                translate([base_slot_length, 0, 0]) circle(d = base_hole_dia);
-            }
-        }
+module slot() { 
+    translate([0, base_slot_offset, -ex])
+        linear_extrude(base_height + 2*ex) slot_hull();
+}
+
+module slot_hull (dia = base_hole_dia) {
+    hull() {
+        circle(d = dia);
+        translate([base_slot_length, 0, 0]) circle(d = dia);
+    }
+}
+
+// Common modules and functions
+
+// Rounded corner (chamfer) negative part
+module rounded_corner(corner_radius = 1) {
+    radius = corner_radius + ex;
+    translate([-ex, -ex, -ex]) difference() {
+        cube([radius, radius, base_height + 2*ex]);
+        translate([radius, radius, -ex])
+            cylinder(r = radius, h = base_height + 3*ex);
     }
 }
 
