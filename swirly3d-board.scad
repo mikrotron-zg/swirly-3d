@@ -35,7 +35,7 @@ board_y = 5;
 board();
 
 module board() {
-    difference() {
+    linear_extrude(base_height) difference(){
         for(x = [0 : 1 : board_x-1]) {
             for(y = [0 : 1 : board_y - 1]) {
                 translate([x*base_width, y*base_width, 0]) base();
