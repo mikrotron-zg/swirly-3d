@@ -25,10 +25,10 @@
 include <swirly3d-base.scad>;
 
 // Dimensions in mm - change as needed
-height = 2;
-inner_diameter = 2.7; // should be 0.2 mm bigger than screw diameter, e.g. 2.2 for M2 screw
+height = 3;
+inner_diameter = 2.8; // should be 0.3 mm bigger than screw diameter, e.g. 2.8 for M2.5 screw
 wall_thickkness = 1; // should be at least 1 mm
-fn = 120; // setting this value to 6 will produce hexagonal standoffs, set to 120 for cylinders
+fn = 90; // setting this value to 6 will produce hexagonal standoffs, set to 90 for cylinders
 
 // Array settings
 num_x = 5; // number of standoffs in x direction
@@ -41,12 +41,19 @@ brim_thickness = 0.2; // should be the same as the first layer thickness setting
 standoffs();
 
 module standoffs() {
-    draw_brim();
+    difference() {
+        draw_brim();
+        translate(zex()) array() {brim_hole();}
+    }
+    array() {single_standoff();}
+}
+
+module array() {
     xy_step = xy_offset + inner_diameter + 2*wall_thickkness;
-    translate([xy_step/2, xy_step/2, brim_thickness]) {
+    translate([xy_step/2, xy_step/2, 0]) {
         for(x = [0 : num_x - 1]) {
             translate([x*xy_step, 0, 0]) {
-                for(y = [0 : num_y -1]) translate([0, y*xy_step, 0]) single_standoff();
+                for(y = [0 : num_y -1]) translate([0, y*xy_step, 0]) children();
             }
         }
     }
@@ -67,4 +74,8 @@ module draw_brim() {
                 square([num_x*(xy_offset + inner_diameter + 2*wall_thickkness) - 2*radius,
                         num_y*(xy_offset + inner_diameter + 2*wall_thickkness) - 2*radius]);
         }
+}
+
+module brim_hole() {
+    linear_extrude(brim_thickness + 2*ex) circle(inner_diameter/2);
 }
