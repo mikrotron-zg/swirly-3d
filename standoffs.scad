@@ -25,7 +25,7 @@
 include <swirly3d-base.scad>;
 
 // Dimensions in mm - change as needed
-height = 3;
+height = 4;
 inner_diameter = 2.8; // should be 0.3 mm bigger than screw diameter, e.g. 2.8 for M2.5 screw
 wall_thickkness = 1; // should be at least 1 mm
 fn = 90; // setting this value to 6 will produce hexagonal standoffs, set to 90 for cylinders
@@ -38,7 +38,9 @@ num_y = 5; // number of standoffs in y direction
 xy_offset = 5; // offset (spacing) between standoffs
 brim_thickness = 0.2; // should be the same as the first layer thickness setting in your slicer
 
-standoffs();
+// Comment/uncomment for array or for single standoff
+standoffs(); // generate array
+//single_standoff(); // generate single standoff
 
 module standoffs() {
     difference() {
